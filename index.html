@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CipherLab | Caesar Cipher Simulator</title>
+
+    <!-- Menghubungkan Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Menghubungkan file CSS -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#" class="brand">
+            <div class="brand-icon">C</div>
+
+            <div class="brand-text">
+                <h2>CipherLab</h2>
+                <span>CRYPTOGRAPHY TOOL</span>
+            </div>
+        </a>
+
+        <div class="nav-right">
+            <span class="nav-status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </span>
+
+            <span class="nav-version">V 1.0</span>
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-badge">
+                <span>✦</span>
+                INTERACTIVE CRYPTOGRAPHY SIMULATOR
+            </div>
+
+            <h1>
+                Ubah Pesan Menjadi
+                <span>Kode Rahasia.</span>
+            </h1>
+
+            <p>
+                Pelajari dan praktikkan algoritma Caesar Cipher
+                melalui simulasi enkripsi dan dekripsi pesan
+                secara interaktif.
+            </p>
+
+            <div class="hero-info">
+                <div class="hero-info-item">
+                    <span class="info-icon">01</span>
+                    <span>Enkripsi Pesan</span>
+                </div>
+
+                <div class="hero-info-item">
+                    <span class="info-icon">02</span>
+                    <span>Dekripsi Pesan</span>
+                </div>
+
+                <div class="hero-info-item">
+                    <span class="info-icon">03</span>
+                    <span>Visualisasi Huruf</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- WORKSPACE -->
+        <section class="workspace">
+
+            <!-- INPUT PANEL -->
+            <div class="panel input-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-number">01 / INPUT</span>
+                        <h2>Pengaturan Pesan</h2>
+                        <p>Masukkan pesan yang ingin diproses.</p>
+                    </div>
+
+                    <div class="heading-icon purple-icon">⌘</div>
+                </div>
+
+
+                <!-- MODE BUTTON -->
+                <label>Mode Operasi</label>
+
+                <div class="mode-buttons">
+
+                    <button
+                        id="encryptMode"
+                        class="mode-btn active"
+                        type="button">
+
+                        <span>🔒</span>
+                        Enkripsi
+
+                    </button>
+
+                    <button
+                        id="decryptMode"
+                        class="mode-btn"
+                        type="button">
+
+                        <span>🔓</span>
+                        Dekripsi
+
+                    </button>
+
+                </div>
+
+
+                <!-- TEXT INPUT -->
+                <div class="input-heading">
+                    <label for="message">Pesan Anda</label>
+
+                    <span id="characterCount">0 karakter</span>
+                </div>
+
+                <textarea
+                    id="message"
+                    placeholder="Contoh: HALO DUNIA, SELAMAT DATANG DI CIPHERLAB..."
+                    maxlength="2000"
+                    spellcheck="false">
+                </textarea>
+
+
+                <!-- SHIFT CONTROL -->
+                <div class="shift-section">
+
+                    <div class="shift-heading">
+
+                        <div>
+                            <label for="shift">Jumlah Pergeseran</label>
+                            <p>Atur perpindahan posisi huruf.</p>
+                        </div>
+
+                        <div class="shift-number">
+                            <span id="shiftValue">3</span>
+                            <small>SHIFT</small>
+                        </div>
+
+                    </div>
+
+                    <input
+                        type="range"
+                        id="shift"
+                        min="1"
+                        max="25"
+                        value="3">
+
+                    <div class="range-label">
+                        <span>01</span>
+                        <span>25</span>
+                    </div>
+
+                </div>
+
+
+                <!-- PROCESS BUTTON -->
+                <button id="processBtn" class="primary-btn" type="button">
+
+                    <span id="processText">Proses Enkripsi</span>
+                    <span class="button-arrow">→</span>
+
+                </button>
+
+                <p class="input-note">
+                    ✦ Mendukung huruf besar, huruf kecil, angka,
+                    spasi, dan tanda baca.
+                </p>
+
+            </div>
+
+
+            <!-- RESULT PANEL -->
+            <div class="panel result-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="panel-number">02 / OUTPUT</span>
+                        <h2>Hasil Pemrosesan</h2>
+                        <p>Hasil perubahan pesan ditampilkan di sini.</p>
+                    </div>
+
+                    <div class="heading-icon blue-icon">✧</div>
+
+                </div>
+
+
+                <div class="result-status">
+                    <span class="result-indicator"></span>
+                    <span id="resultMode">MENUNGGU PROSES</span>
+                </div>
+
+
+                <div class="result-box" id="result">
+
+                    <div class="empty-result">
+
+                        <div class="empty-icon">✧</div>
+
+                        <h3>Belum Ada Hasil</h3>
+
+                        <p>
+                            Masukkan pesan dan tekan tombol
+                            proses untuk melihat hasilnya.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="copyBtn"
+                    class="copy-btn"
+                    type="button"
+                    disabled>
+
+                    <span>▣</span>
+                    Salin Hasil
+
+                </button>
+
+                <p id="copyStatus" class="copy-status"></p>
+
+
+                <!-- RESULT INFORMATION -->
+                <div class="result-footer">
+
+                    <div>
+                        <span>ALGORITMA</span>
+                        <strong>Caesar Cipher</strong>
+                    </div>
+
+                    <div>
+                        <span>METODE</span>
+                        <strong>Modulo 26</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VISUALIZATION -->
+        <section class="panel visualization-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="panel-number">03 / VISUALIZATION</span>
+                    <h2>Visualisasi Pergeseran Huruf</h2>
+
+                    <p>
+                        Lihat bagaimana setiap huruf berubah
+                        berdasarkan jumlah pergeseran.
+                    </p>
+                </div>
+
+                <div class="heading-icon purple-icon">⇄</div>
+
+            </div>
+
+
+            <div class="mapping-container" id="mapping">
+
+                <div class="mapping-empty">
+                    Visualisasi huruf akan muncul setelah pesan diproses.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY -->
+        <section class="panel history-panel">
+
+            <div class="section-heading history-heading">
+
+                <div>
+                    <span class="panel-number">04 / ACTIVITY</span>
+                    <h2>Riwayat Aktivitas</h2>
+
+                    <p>
+                        Daftar pesan yang pernah diproses.
+                    </p>
+                </div>
+
+                <button
+                    id="clearHistory"
+                    class="clear-btn"
+                    type="button">
+
+                    Hapus Riwayat
+
+                </button>
+
+            </div>
+
+
+            <div id="historyList">
+
+                <div class="history-empty">
+                    <span>◷</span>
+                    <p>Belum ada aktivitas yang tersimpan.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION -->
+        <section class="information-panel">
+
+            <div class="information-icon">ⓘ</div>
+
+            <div>
+                <h3>Tentang Caesar Cipher</h3>
+
+                <p>
+                    Caesar Cipher merupakan metode kriptografi
+                    klasik yang bekerja dengan menggeser setiap
+                    huruf berdasarkan nilai tertentu dalam alfabet.
+                    Metode ini menggunakan operasi modulo 26.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-brand">
+            <span class="footer-logo">C</span>
+            <strong>CipherLab</strong>
+        </div>
+
+        <p>
+            Educational Caesar Cipher Simulator
+        </p>
+
+        <span>© 2026 CipherLab. All rights reserved.</span>
+
+    </footer>
+
+
+    <!-- Menghubungkan file JavaScript -->
+    <script src="./script.js"></script>
+
+</body>
+</html>
